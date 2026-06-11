@@ -77,8 +77,25 @@ export default function ConverterPage() {
         header: true,
         skipEmptyLines: true,
         complete: (results) => {
-          const rows = results.data as Record<string, string>[]
-          
+          const rawRows = results.data as Record<string, string>[]
+
+          // Find the Tag column key (case-insensitive)
+          const tagKey = rawRows.length > 0
+            ? Object.keys(rawRows[0]).find((k) => k.trim().toLowerCase() === "tag")
+            : undefined
+
+          // Keep only rows whose Tag starts with "AW__", then strip the prefix
+          const rows = rawRows
+            .filter((row) => {
+              const tag = tagKey ? (row[tagKey] ?? "") : ""
+              return tag.trim().startsWith("AW__")
+            })
+            .map((row) => {
+              if (!tagKey) return row
+              const tag = (row[tagKey] ?? "").trim()
+              return { ...row, [tagKey]: tag.replace(/^AW__/, "") }
+            })
+
           setParsedFiles((prev) => [
             ...prev,
             {
@@ -184,7 +201,7 @@ export default function ConverterPage() {
               <p className="text-xs text-blue-800 mt-1 leading-relaxed">
                 Go to <span className="font-medium">AIO Enterprise &gt; Prompt Tracking &gt; Tag Analysis</span>.
                 Filter to <span className="font-medium">Date</span>, <span className="font-medium">Model</span>, and your{" "}
-                <span className="font-medium">Tags</span> list in the menu, then export the results.
+                <span className="font-medium">Tags</span> list in the menu, then export the results from the Tags Overview module.
               </p>
             </div>
             <div className="border-2 border-dashed border-slate-300 rounded-lg p-8 text-center hover:border-slate-400 transition-colors">
