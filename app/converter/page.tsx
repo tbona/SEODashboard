@@ -179,6 +179,14 @@ export default function ConverterPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
+            <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-3">
+              <p className="text-xs font-semibold text-blue-900">Where to pull data in SEMRush</p>
+              <p className="text-xs text-blue-800 mt-1 leading-relaxed">
+                Go to <span className="font-medium">AIO Enterprise &gt; Prompt Tracking &gt; Tag Analysis</span>.
+                Filter to <span className="font-medium">Date</span>, <span className="font-medium">Model</span>, and your{" "}
+                <span className="font-medium">Tags</span> list in the menu, then export the results.
+              </p>
+            </div>
             <div className="border-2 border-dashed border-slate-300 rounded-lg p-8 text-center hover:border-slate-400 transition-colors">
               <input
                 type="file"
