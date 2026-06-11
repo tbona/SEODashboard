@@ -1,2 +1,0 @@
-# SEODashboard
-AW SEO Dashboard
