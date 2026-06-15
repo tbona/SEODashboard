@@ -204,7 +204,7 @@ export default function ConverterPage() {
             <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-3">
               <p className="text-xs font-semibold text-blue-900">Where to pull data in SEMRush</p>
               <p className="text-xs text-blue-800 mt-1 leading-relaxed">
-                Go to <span className="font-medium">AIO Enterprise &gt; Prompt Tracking &gt; Tag Analysis</span>.
+                Go to <span className="font-medium">AIO Enterprise &gt; Prompt Tracking &gt; Sources &gt; Citations &gt; Sources by Tag</span>.
                 Filter to <span className="font-medium">Date</span>, <span className="font-medium">Model</span>, and your{" "}
                 <span className="font-medium">Tags</span> list in the menu, then export the results from the Tags Overview module.
               </p>

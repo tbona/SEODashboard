@@ -38,9 +38,10 @@ export function parseCSVData(rawData: Record<string, string>[]): ProcessedData[]
   if (rawData.length === 0) return []
   
   return rawData.map((row) => {
-    // Try multiple column name variations
-    let sovStr = findColumn(row, "Share of Voice", "ShareOfVoice", "SOV", "share_of_voice")
-    let visStr = findColumn(row, "Visibility", "vis", "visibility_score")
+    // Try multiple column name variations.
+    // Citation exports use "Source Visibility" as the primary metric (no Share of Voice).
+    let sovStr = findColumn(row, "Share of Voice", "ShareOfVoice", "SOV", "share_of_voice", "Source Visibility", "SourceVisibility")
+    let visStr = findColumn(row, "Source Visibility", "SourceVisibility", "Visibility", "vis", "visibility_score")
     
     let sov = parseFloat(sovStr || "0")
     let vis = parseFloat(visStr || "0")
@@ -57,11 +58,11 @@ export function parseCSVData(rawData: Record<string, string>[]): ProcessedData[]
     
     return {
       tag,
-      mentions: parseInt(findColumn(row, "Mentions", "mentions", "Count", "count") || "0", 10),
+      mentions: parseInt(findColumn(row, "Responses with Citation", "ResponsesWithCitation", "Citations", "Mentions", "mentions", "Count", "count") || "0", 10),
       shareOfVoice: sov,
       visibility: vis,
       avgPosition: parseFloat(findColumn(row, "Avg. Position", "AvgPosition", "Position", "avg_position", "Avg Position") || "0"),
-      prompts: parseInt(findColumn(row, "Prompts", "prompts", "Queries", "queries") || "0", 10),
+      prompts: parseInt(findColumn(row, "Total Responses", "TotalResponses", "Prompts", "prompts", "Queries", "queries") || "0", 10),
       brand,
       date,
     }
