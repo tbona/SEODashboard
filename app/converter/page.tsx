@@ -157,10 +157,15 @@ export default function ConverterPage() {
       })
     })
 
+    // Preserve the original column headers from the source export (whatever
+    // SEMRush named them) so values aren't dropped, then append Brand and Date.
+    const originalColumns = parsedFiles[0]?.rows[0]
+      ? Object.keys(parsedFiles[0].rows[0]).filter((k) => k !== "Brand" && k !== "Date")
+      : []
+    const columns = [...originalColumns, "Brand", "Date"]
+
     // Convert to CSV
-    const csv = Papa.unparse(allRows, {
-      columns: ["Tag", "Mentions", "Share of Voice", "Visibility", "Avg. Position", "Prompts", "Brand", "Date"]
-    })
+    const csv = Papa.unparse(allRows, { columns })
 
     // Download
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" })
