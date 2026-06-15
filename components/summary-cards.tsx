@@ -1,7 +1,7 @@
 "use client"
 
 import type { SummaryStats } from "@/lib/types"
-import { TrendingUp, TrendingDown, Eye, Trophy } from "lucide-react"
+import { TrendingUp, TrendingDown, Eye, Trophy, ArrowDownCircle } from "lucide-react"
 
 interface SummaryCardsProps {
   stats: SummaryStats
@@ -9,12 +9,12 @@ interface SummaryCardsProps {
 
 export function SummaryCards({ stats }: SummaryCardsProps) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      {/* Andersen Visibility */}
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      {/* Andersen Citation % */}
       <div className="bg-white rounded-lg ring-1 ring-slate-200 shadow-sm px-4 py-3">
         <div className="flex items-center gap-2 text-slate-500 mb-1">
           <Eye className="h-4 w-4" />
-          <span className="text-xs font-medium">Andersen Visibility</span>
+          <span className="text-xs font-medium">Andersen Citation %</span>
         </div>
         <div className="text-2xl font-bold text-slate-900">
           {(stats.overallAndersenVisibility * 100).toFixed(1)}%
@@ -29,6 +29,17 @@ export function SummaryCards({ stats }: SummaryCardsProps) {
         </div>
         <div className="text-2xl font-bold text-emerald-700">
           {stats.topicsAndersenLeads}
+        </div>
+      </div>
+
+      {/* Topics Losing */}
+      <div className="bg-white rounded-lg ring-1 ring-slate-200 shadow-sm px-4 py-3">
+        <div className="flex items-center gap-2 text-slate-500 mb-1">
+          <ArrowDownCircle className="h-4 w-4 text-red-500" />
+          <span className="text-xs font-medium">Topics Losing</span>
+        </div>
+        <div className="text-2xl font-bold text-red-600">
+          {stats.topicsAndersenLosing}
         </div>
       </div>
       

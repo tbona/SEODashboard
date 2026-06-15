@@ -92,7 +92,7 @@ export default function Dashboard() {
         <div className="mb-5 flex items-start justify-between">
           <div>
             <h1 className="text-xl font-bold text-slate-900 tracking-tight">
-              Competitive Visibility & Momentum Map
+              Competitive Citation Map
             </h1>
             <p className="text-sm text-slate-500 mt-1">
               AI-powered topic visibility analysis across competitive landscape

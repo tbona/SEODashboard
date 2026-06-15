@@ -48,6 +48,7 @@ export interface SummaryStats {
   overallAndersenSOV: number
   overallAndersenVisibility: number
   topicsAndersenLeads: number
+  topicsAndersenLosing: number
   biggestGain: { tag: string; gain: number } | null
   biggestLoss: { tag: string; loss: number } | null
 }

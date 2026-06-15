@@ -311,6 +311,12 @@ export function calculateSummaryStats(
     const sorted = [...c.brands].sort((a, b) => b.shareOfVoice - a.shareOfVoice)
     return sorted[0]?.brand.toLowerCase() === "andersen"
   }).length
+
+  // Topics losing momentum: Andersen's citation % declined vs. the prior period
+  const topicsAndersenLosing = cards.filter((c) => {
+    const andersen = findAndersen(c.brands)
+    return andersen !== undefined && andersen.trend !== null && andersen.trend < 0
+  }).length
   
   // Biggest gain and loss
   let biggestGain: { tag: string; gain: number } | null = null
@@ -332,6 +338,7 @@ export function calculateSummaryStats(
     overallAndersenSOV,
     overallAndersenVisibility,
     topicsAndersenLeads,
+    topicsAndersenLosing,
     biggestGain,
     biggestLoss,
   }
