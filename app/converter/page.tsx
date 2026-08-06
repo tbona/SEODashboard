@@ -84,16 +84,16 @@ export default function ConverterPage() {
             ? Object.keys(rawRows[0]).find((k) => k.trim().toLowerCase() === "tag")
             : undefined
 
-          // Keep only rows whose Tag starts with "AW__", then strip the prefix
+          // Keep only rows whose Tag starts with "AW Core_", then strip the prefix
           const rows = rawRows
             .filter((row) => {
               const tag = tagKey ? (row[tagKey] ?? "") : ""
-              return tag.trim().startsWith("AW__")
+              return tag.trim().startsWith("AW Core_")
             })
             .map((row) => {
               if (!tagKey) return row
               const tag = (row[tagKey] ?? "").trim()
-              return { ...row, [tagKey]: tag.replace(/^AW__/, "") }
+              return { ...row, [tagKey]: tag.replace(/^AW Core_/, "") }
             })
 
           setParsedFiles((prev) => [
